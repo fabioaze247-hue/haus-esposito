@@ -309,7 +309,8 @@ header {
     height: 85vh;
     background:
         linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),
-        url("IMG/hero.jpg");
+        url("IMG/hero.jpg?v=20261207"),
+        url("images/hero.jpg?v=20261207");
     background-size: cover;
     background-position: center;
     display: flex;
@@ -2308,8 +2309,6 @@ footer {
     }
 }
 
-
-
 .contact-preview {
     background: #d7d0d0;
 }
@@ -2325,4 +2324,134 @@ footer {
 
 .contact-preview .preview-container p {
     color: #666;
+}
+
+
+/* ========================================
+   ADDITIONS (security, cookies, footer)
+======================================== */
+
+.footer-column h3,
+.footer-tagline,
+.footer-bottom span {
+    text-transform: uppercase;
+}
+
+.hp-field {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+.cookie-settings-btn {
+    background: none;
+    border: none;
+    padding: 0;
+    color: #777;
+    font: inherit;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.cookie-settings-btn:hover,
+.cookie-settings-btn:focus-visible {
+    color: #c7a86d;
+}
+
+.cookie-banner {
+    position: fixed;
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    z-index: 10000;
+    max-width: 760px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 18px 20px;
+    background: #111;
+    color: #eee;
+    border: 1px solid rgba(199, 168, 109, .5);
+    border-radius: 14px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, .4);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.cookie-banner[hidden] {
+    display: none;
+}
+
+.cookie-banner p {
+    flex: 1 1 280px;
+    margin: 0;
+}
+
+.cookie-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.cookie-btn {
+    cursor: pointer;
+    padding: 10px 18px;
+    border: 1px solid #c7a86d;
+    border-radius: 8px;
+    background: transparent;
+    color: #c7a86d;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.cookie-btn.accept {
+    background: #c7a86d;
+    color: #111;
+}
+
+.video-consent {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 20px;
+    background: #111;
+    color: #ddd;
+    font-size: 14px;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.video-consent p {
+    margin: 0;
+}
+
+.cookie-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 22px;
+    flex: 1 1 100%;
+}
+
+.cookie-option {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.cookie-option input {
+    width: 18px;
+    height: 18px;
+    accent-color: #c7a86d;
 }

@@ -176,7 +176,67 @@ witoStudService: "Stud Service",
 witoAvailable: "WITO Cevaro is available for stud service.",
 witoStudText: "We welcome enquiries from owners of suitable females who share our passion for the working-line German Shepherd and our commitment to responsible breeding.",
 witoStudContact: "For breeding enquiries and further information, please contact Haus Esposito Kennel.",
-witoContactButton: "Contact Haus Esposito"
+witoContactButton: "Contact Haus Esposito",
+
+        // ADDED KEYS
+        breedSingular: "German Shepherd",
+        viewWito: "View Wito Cevaro",
+        viewPedigree: "View Pedigree",
+        downloadPedigreeImage: "Download Pedigree",
+        footerContactUs: "Contact Us",
+        footerFollowUs: "Follow us",
+        footerKennel: "German Shepherd Kennel",
+        menuLabel: "Menu",
+        closeLabel: "Close",
+        cookieText: "This website stores your language choice on your device. With your permission we use Google Analytics to count visits and we load YouTube videos. These may set cookies.",
+        cookieStats: "Statistics (Google Analytics)",
+        cookieVideos: "YouTube videos",
+        cookieSave: "Save choice",
+        cookieAcceptAll: "Accept all",
+        cookieAccept: "Accept",
+        cookieDecline: "Decline",
+        cookieSettings: "Cookie settings",
+        videoConsentText: "This video is hosted on YouTube. Accept cookies to watch it here.",
+        videoConsentButton: "Accept and play video",
+        contactPageTitle: "Haus Esposito - Contact",
+        newsTabTitle: "News - Haus Esposito",
+        puppiesPageTitle: "Haus Esposito - Puppies",
+        galleryPageTitle: "Haus Esposito - Photo Gallery",
+        newsStudDate: "11 October 2026",
+        newsStudTitle: "Wito Cevaro Is Available for Stud",
+        newsStudText1: "We are happy to announce that Wito is now officially available for stud.",
+        newsStudText2: "For enquiries or further information about Wito, please feel free to contact us.",
+        newsReadMore: "Read more...",
+        mediaDogQueen: "Dog: Queen",
+        mediaDogWito: "Dog: Wito",
+        mediaDateJul2026: "Date: July 2026",
+        mediaDateAug2026: "Date: August 2026",
+        mediaDateSep2026: "Date: September 2026",
+        mediaDateOct2026: "Date: October 2026",
+        videoQueenTitle: "Queen in action",
+        videoQueenText1: "First Protection Work Session in Italy. Working with Centro Cinofilo delle Rose.",
+        videoQueenText2: "Moments from Queen's development and activities.",
+        videoWitoSvTitle: "Wito's SV Evaluation",
+        videoWitoSvText: "Wito takes part in the SV evaluation and demonstrates his abilities. He received an \"Excellent\" rating and a positive assessment from the judge.",
+        videoWitoKoerungTitle: "Wito's Körung Evaluation",
+        videoWitoKoerungText: "Körung in Traunstein, Bavaria, Germany. Judge: Christian Schalk.",
+        footerTagline: "PASSION. INTEGRITY. RESPECT FOR THE BREED.",
+        queenMyBlackLady: "MY BLACK LADY",
+        queenIntro1: "is our",
+        queenFullyBlack: "fully black German Shepherd",
+        queenIntro2: "and we look forward to seeing her grow and develop.",
+        queenIntro3: "At just 10 months old, Queen is a young German Shepherd with a striking, fully black coat and a pedigree rooted in working lines. She is a special part of our family and of the journey we are building with Haus Esposito Kennel.",
+        queenPedigree: "HER PEDIGREE",
+        queenPedigreeTitle: "Working-Line Heritage",
+        queenPedigree1: "Queen's ancestry includes established German Shepherd bloodlines, with names such as",
+        queenPedigree2: "Her complete five-generation pedigree is presented below for those interested in her heritage and bloodlines.",
+        queenJourney: "HER JOURNEY",
+        queenJourneyTitle: "Growing & Developing",
+        queenJourney1: "Queen is still young, and her journey is only beginning. For us, the most important thing is to give her the time, care and training she needs to grow and develop at her own pace.",
+        queenJourney2: "We are looking forward to watching her progress and discovering what the future holds for our black lady.",
+        queenClosing: "QUEEN DEI REALNARDI — MY BLACK LADY.",
+        queenKennel: "HAUS ESPOSITO KENNEL",
+        queenMotto: "Passion. Integrity. Respect for the breed."
     },
 
     nl: {
@@ -371,7 +431,51 @@ witoContactButton: "Contact Haus Esposito"
         queenJourney2: "We kijken ernaar uit om haar vooruitgang te volgen en te ontdekken wat de toekomst in petto heeft voor onze zwarte dame.",
         queenClosing: "QUEEN DEI REALNARDI — MIJN ZWARTE DAME.",
         queenKennel: "HAUS ESPOSITO KENNEL",
-        queenMotto: "Passie. Integriteit. Respect voor het ras."
+        queenMotto: "Passie. Integriteit. Respect voor het ras.",
+
+        // ADDED KEYS
+        breedSingular: "Duitse Herder",
+        viewWito: "Bekijk Wito Cevaro",
+        viewPedigree: "Stamboom bekijken",
+        downloadPedigreeImage: "Stamboom downloaden",
+        footerContactUs: "Contacteer ons",
+        footerFollowUs: "Volg ons",
+        footerKennel: "Duitse Herders Kennel",
+        menuLabel: "Menu",
+        closeLabel: "Sluiten",
+        cookieText: "Deze website bewaart je taalkeuze op je toestel. Met jouw toestemming gebruiken we Google Analytics om bezoeken te tellen en laden we YouTube-video's. Die kunnen cookies plaatsen.",
+        cookieStats: "Statistieken (Google Analytics)",
+        cookieVideos: "YouTube-video's",
+        cookieSave: "Keuze opslaan",
+        cookieAcceptAll: "Alles accepteren",
+        cookieAccept: "Accepteren",
+        cookieDecline: "Weigeren",
+        cookieSettings: "Cookie-instellingen",
+        videoConsentText: "Deze video wordt gehost door YouTube. Accepteer cookies om hem hier te bekijken.",
+        videoConsentButton: "Accepteren en video afspelen",
+        contactPageTitle: "Haus Esposito - Contact",
+        newsTabTitle: "Nieuws - Haus Esposito",
+        puppiesPageTitle: "Haus Esposito - Puppy's",
+        galleryPageTitle: "Haus Esposito - Fotogalerij",
+        newsStudDate: "11 oktober 2026",
+        newsStudTitle: "Wito Cevaro is beschikbaar voor dekking",
+        newsStudText1: "We zijn blij te kunnen aankondigen dat Wito nu officieel beschikbaar is voor dekking.",
+        newsStudText2: "Voor vragen of meer informatie over Wito kun je altijd contact met ons opnemen.",
+        newsReadMore: "Lees meer...",
+        mediaDogQueen: "Hond: Queen",
+        mediaDogWito: "Hond: Wito",
+        mediaDateJul2026: "Datum: juli 2026",
+        mediaDateAug2026: "Datum: augustus 2026",
+        mediaDateSep2026: "Datum: september 2026",
+        mediaDateOct2026: "Datum: oktober 2026",
+        videoQueenTitle: "Queen in actie",
+        videoQueenText1: "Eerste beschermingswerksessie in Italië. In samenwerking met Centro Cinofilo delle Rose.",
+        videoQueenText2: "Momenten uit Queens ontwikkeling en activiteiten.",
+        videoWitoSvTitle: "Wito's SV-beoordeling",
+        videoWitoSvText: "Wito neemt deel aan de SV-beoordeling en toont zijn kwaliteiten. Hij kreeg de beoordeling \"Excellent\" en een positieve beoordeling van de keurmeester.",
+        videoWitoKoerungTitle: "Wito's Körung",
+        videoWitoKoerungText: "Körung in Traunstein, Beieren, Duitsland. Keurmeester: Christian Schalk.",
+        footerTagline: "PASSIE. INTEGRITEIT. RESPECT VOOR HET RAS."
     },
 
     de: {
@@ -565,7 +669,51 @@ witoContactButton: "Contact Haus Esposito"
         queenJourney2: "Wir freuen uns darauf, ihre Fortschritte zu verfolgen und herauszufinden, was die Zukunft für unsere schwarze Dame bereithält.",
         queenClosing: "QUEEN DEI REALNARDI — MEINE SCHWARZE DAME.",
         queenKennel: "HAUS ESPOSITO KENNEL",
-        queenMotto: "Leidenschaft. Integrität. Respekt vor der Rasse."
+        queenMotto: "Leidenschaft. Integrität. Respekt vor der Rasse.",
+
+        // ADDED KEYS
+        breedSingular: "Deutscher Schäferhund",
+        viewWito: "Wito Cevaro ansehen",
+        viewPedigree: "Ahnentafel ansehen",
+        downloadPedigreeImage: "Ahnentafel herunterladen",
+        footerContactUs: "Kontaktieren Sie uns",
+        footerFollowUs: "Folgen Sie uns",
+        footerKennel: "Deutsche Schäferhunde Zwinger",
+        menuLabel: "Menü",
+        closeLabel: "Schließen",
+        cookieText: "Diese Website speichert Ihre Sprachauswahl auf Ihrem Gerät. Mit Ihrer Zustimmung nutzen wir Google Analytics, um Besuche zu zählen, und laden YouTube-Videos. Diese können Cookies setzen.",
+        cookieStats: "Statistiken (Google Analytics)",
+        cookieVideos: "YouTube-Videos",
+        cookieSave: "Auswahl speichern",
+        cookieAcceptAll: "Alle akzeptieren",
+        cookieAccept: "Akzeptieren",
+        cookieDecline: "Ablehnen",
+        cookieSettings: "Cookie-Einstellungen",
+        videoConsentText: "Dieses Video wird von YouTube bereitgestellt. Akzeptieren Sie Cookies, um es hier anzusehen.",
+        videoConsentButton: "Akzeptieren und Video abspielen",
+        contactPageTitle: "Haus Esposito - Kontakt",
+        newsTabTitle: "Neuigkeiten - Haus Esposito",
+        puppiesPageTitle: "Haus Esposito - Welpen",
+        galleryPageTitle: "Haus Esposito - Fotogalerie",
+        newsStudDate: "11. Oktober 2026",
+        newsStudTitle: "Wito Cevaro steht für Deckeinsätze zur Verfügung",
+        newsStudText1: "Wir freuen uns bekannt zu geben, dass Wito ab sofort offiziell als Deckrüde zur Verfügung steht.",
+        newsStudText2: "Für Anfragen oder weitere Informationen zu Wito kontaktieren Sie uns gerne.",
+        newsReadMore: "Weiterlesen...",
+        mediaDogQueen: "Hund: Queen",
+        mediaDogWito: "Hund: Wito",
+        mediaDateJul2026: "Datum: Juli 2026",
+        mediaDateAug2026: "Datum: August 2026",
+        mediaDateSep2026: "Datum: September 2026",
+        mediaDateOct2026: "Datum: Oktober 2026",
+        videoQueenTitle: "Queen in Aktion",
+        videoQueenText1: "Erste Schutzdienst-Einheit in Italien. Zusammenarbeit mit Centro Cinofilo delle Rose.",
+        videoQueenText2: "Momente aus Queens Entwicklung und Aktivitäten.",
+        videoWitoSvTitle: "Witos SV-Beurteilung",
+        videoWitoSvText: "Wito nimmt an der SV-Beurteilung teil und zeigt sein Können. Er erhielt die Bewertung „Excellent“ und eine positive Beurteilung des Richters.",
+        videoWitoKoerungTitle: "Witos Körung",
+        videoWitoKoerungText: "Körung in Traunstein, Bayern, Deutschland. Richter: Christian Schalk.",
+        footerTagline: "LEIDENSCHAFT. INTEGRITÄT. RESPEKT VOR DER RASSE."
     },
 
     it: {
@@ -759,7 +907,51 @@ witoContactButton: "Contact Haus Esposito"
         queenJourney2: "Non vediamo l'ora di seguire i suoi progressi e scoprire cosa riserverà il futuro alla nostra signora nera.",
         queenClosing: "QUEEN DEI REALNARDI — LA MIA SIGNORA NERA.",
         queenKennel: "HAUS ESPOSITO KENNEL",
-        queenMotto: "Passione. Integrità. Rispetto per la razza."
+        queenMotto: "Passione. Integrità. Rispetto per la razza.",
+
+        // ADDED KEYS
+        breedSingular: "Pastore Tedesco",
+        viewWito: "Vedi Wito Cevaro",
+        viewPedigree: "Vedi pedigree",
+        downloadPedigreeImage: "Scarica pedigree",
+        footerContactUs: "Contattaci",
+        footerFollowUs: "Seguici",
+        footerKennel: "Allevamento di Pastori Tedeschi",
+        menuLabel: "Menu",
+        closeLabel: "Chiudi",
+        cookieText: "Questo sito salva la lingua scelta sul tuo dispositivo. Con il tuo consenso usiamo Google Analytics per contare le visite e carichiamo i video di YouTube. Possono impostare dei cookie.",
+        cookieStats: "Statistiche (Google Analytics)",
+        cookieVideos: "Video di YouTube",
+        cookieSave: "Salva la scelta",
+        cookieAcceptAll: "Accetta tutto",
+        cookieAccept: "Accetta",
+        cookieDecline: "Rifiuta",
+        cookieSettings: "Impostazioni cookie",
+        videoConsentText: "Questo video è ospitato da YouTube. Accetta i cookie per guardarlo qui.",
+        videoConsentButton: "Accetta e riproduci il video",
+        contactPageTitle: "Haus Esposito - Contatti",
+        newsTabTitle: "Novità - Haus Esposito",
+        puppiesPageTitle: "Haus Esposito - Cuccioli",
+        galleryPageTitle: "Haus Esposito - Galleria fotografica",
+        newsStudDate: "11 ottobre 2026",
+        newsStudTitle: "Wito Cevaro è disponibile per la monta",
+        newsStudText1: "Siamo lieti di annunciare che Wito è ora ufficialmente disponibile per la monta.",
+        newsStudText2: "Per richieste o ulteriori informazioni su Wito, non esitare a contattarci.",
+        newsReadMore: "Leggi di più...",
+        mediaDogQueen: "Cane: Queen",
+        mediaDogWito: "Cane: Wito",
+        mediaDateJul2026: "Data: luglio 2026",
+        mediaDateAug2026: "Data: agosto 2026",
+        mediaDateSep2026: "Data: settembre 2026",
+        mediaDateOct2026: "Data: ottobre 2026",
+        videoQueenTitle: "Queen in azione",
+        videoQueenText1: "Prima sessione di lavoro di protezione in Italia. In collaborazione con il Centro Cinofilo delle Rose.",
+        videoQueenText2: "Momenti dello sviluppo e delle attività di Queen.",
+        videoWitoSvTitle: "Valutazione SV di Wito",
+        videoWitoSvText: "Wito partecipa alla valutazione SV e dimostra le sue capacità. Ha ricevuto il giudizio «Excellent» e una valutazione positiva dal giudice.",
+        videoWitoKoerungTitle: "Körung di Wito",
+        videoWitoKoerungText: "Körung a Traunstein, Baviera, Germania. Giudice: Christian Schalk.",
+        footerTagline: "PASSIONE. INTEGRITÀ. RISPETTO PER LA RAZZA."
     }
 };
 
@@ -768,13 +960,36 @@ witoContactButton: "Contact Haus Esposito"
 // LANGUAGE SYSTEM
 // =========================
 
+// Storage can be blocked by the browser (private mode, strict privacy
+// settings). Every access is wrapped so the site keeps working.
+
+function readStorage(key) {
+    try {
+        return window.localStorage.getItem(key);
+    } catch (error) {
+        return null;
+    }
+}
+
+function writeStorage(key, value) {
+    try {
+        window.localStorage.setItem(key, value);
+    } catch (error) {
+        // ignore
+    }
+}
+
+function hasLanguage(language) {
+    return Object.prototype.hasOwnProperty.call(translations, language);
+}
+
 // Retrieve saved language.
 // English is used on the first visit.
 
 function getSavedLanguage() {
-    const savedLanguage = localStorage.getItem("hausLanguage");
+    const savedLanguage = readStorage("hausLanguage");
 
-    if (savedLanguage && translations[savedLanguage]) {
+    if (savedLanguage && hasLanguage(savedLanguage)) {
         return savedLanguage;
     }
 
@@ -791,46 +1006,77 @@ let currentLanguage = getSavedLanguage();
 // CHANGE LANGUAGE
 // =========================
 
+// The original (English) text of every element is remembered, so an element
+// whose key is missing in a language always falls back to its own text.
+
+function translateElements(selector, datasetKey, language, read, write) {
+
+    document.querySelectorAll(selector).forEach(function (element) {
+
+        const key = element.dataset[datasetKey];
+
+
+        const storeName = "i18nDefault_" + datasetKey;
+        const keyName = "i18nDefaultKey_" + datasetKey;
+
+        if (element.dataset[storeName] === undefined) {
+            element.dataset[storeName] = read(element);
+            element.dataset[keyName] = key;
+        }
+
+        const translatedText = translations[language][key];
+
+        if (translatedText !== undefined) {
+            write(element, translatedText);
+        } else if (element.dataset[keyName] === key) {
+            write(element, element.dataset[storeName]);
+        }
+
+    });
+
+}
+
 function setLanguage(language) {
 
-    if (!translations[language]) {
+    if (!hasLanguage(language)) {
         return;
     }
 
     currentLanguage = language;
-
-    // Save language across all pages
-    localStorage.setItem("hausLanguage", language);
+    writeStorage("hausLanguage", language);
 
     // Update HTML language
     document.documentElement.lang = language;
 
     // Translate normal text
-    document.querySelectorAll("[data-translate]").forEach(element => {
-
-        const key = element.dataset.translate;
-        const translatedText = translations[language][key];
-
-        if (translatedText !== undefined) {
-            element.textContent = translatedText;
-        }
-
-    });
+    translateElements(
+        "[data-translate]",
+        "translate",
+        language,
+        function (el) { return el.textContent; },
+        function (el, value) { el.textContent = value; }
+    );
 
     // Translate input placeholders
-    document.querySelectorAll("[data-translate-placeholder]").forEach(element => {
+    translateElements(
+        "[data-translate-placeholder]",
+        "translatePlaceholder",
+        language,
+        function (el) { return el.getAttribute("placeholder") || ""; },
+        function (el, value) { el.setAttribute("placeholder", value); }
+    );
 
-        const key = element.dataset.translatePlaceholder;
-        const translatedText = translations[language][key];
-
-        if (translatedText !== undefined) {
-            element.placeholder = translatedText;
-        }
-
-    });
+    // Translate accessible labels
+    translateElements(
+        "[data-translate-aria]",
+        "translateAria",
+        language,
+        function (el) { return el.getAttribute("aria-label") || ""; },
+        function (el, value) { el.setAttribute("aria-label", value); }
+    );
 
     // Synchronize all language selectors
-    document.querySelectorAll("#languageSelect").forEach(selector => {
+    document.querySelectorAll("#languageSelect").forEach(function (selector) {
         selector.value = language;
     });
 
@@ -844,6 +1090,12 @@ function setLanguage(language) {
 function initializeLanguage() {
 
     currentLanguage = getSavedLanguage();
+
+    document.querySelectorAll("#languageSelect").forEach(function (selector) {
+        selector.addEventListener("change", function () {
+            setLanguage(selector.value);
+        });
+    });
 
     setLanguage(currentLanguage);
 
@@ -859,4 +1111,3 @@ if (document.readyState === "loading") {
     initializeLanguage();
 
 }
-

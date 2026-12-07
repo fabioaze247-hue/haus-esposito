@@ -5,11 +5,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; media-src 'self'; connect-src 'self' https://api.web3forms.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src https://www.youtube-nocookie.com; form-action https://api.web3forms.com; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
 
     <title data-translate="malesPageTitle">Haus Esposito - Males</title>
 
-    <link rel="icon" type="image/png" href="images/site_logo.png">
-    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="images/site_logo.png?v=20261208">
+    <link rel="stylesheet" href="style.css?v=20261208">
 </head>
 
 <body>
@@ -18,36 +20,35 @@
 
 <nav id="sidebar">
 
-    <h2>Haus Esposito</h2>
+        <h2>Haus Esposito</h2>
 
-    <a href="index.html" data-translate="home">Home</a>
+        <a href="index.html" data-translate="home">Home</a>
 
-    <div class="submenu">
-        <span data-translate="dogs">Our Dogs</span>
+        <div class="submenu">
+            <span data-translate="dogs">Our Dogs</span>
+            <a href="reuen.html" class="active" data-translate="males">Males</a>
+            <a href="teven.html" data-translate="females">Females</a>
+            <a href="puppys.html" data-translate="puppies">Our Puppies</a>
+        </div>
 
-        <a href="reuen.html" class="active" data-translate="males">Males</a>
-        <a href="teven.html" data-translate="females">Females</a>
-        <a href="puppys.html" data-translate="puppies">Our Puppies</a>
-    </div>
+        <a href="foto-galerij.html" data-translate="gallery">Photo Gallery</a>
+        <a href="over-ons.html" data-translate="about">About Us</a>
 
-    <a href="foto-galerij.html" data-translate="gallery">Photo Gallery</a>
+        <a href="news.html" class="news-nav-link">
+            <span class="news-label" data-translate="news">News</span>
+            <span class="news-badge">NEW!</span>
+        </a>
 
-    <a href="news.html" class="news-nav-link">
-        <span class="news-label" data-translate="news">News</span>
-        <span class="news-badge">NEW!</span>
-    </a>
+        <a href="contact.html" data-translate="contact">Contact</a>
 
-    <a href="over-ons.html" data-translate="about">About Us</a>
-    <a href="contact.html" data-translate="contact">Contact</a>
-
-</nav>
+    </nav>
 
 
 <header>
 
     <div class="logo-container">
 
-        <img src="images/logo.jpg" alt="Haus Esposito">
+        <img src="images/logo.jpg?v=20261208" alt="Haus Esposito">
 
         <div>
             <h1>Haus Esposito</h1>
@@ -58,7 +59,7 @@
 
     <div class="language-selector">
 
-        <select id="languageSelect" onchange="setLanguage(this.value)">
+        <select id="languageSelect" aria-label="Language">
             <option value="en">English</option>
             <option value="nl">Nederlands</option>
             <option value="de">Deutsch</option>
@@ -71,7 +72,7 @@
 
 
 <div class="menu-bar">
-    <button id="menuBtn" type="button">☰</button>
+    <button id="menuBtn" type="button" aria-label="Menu" data-translate-aria="menuLabel" aria-expanded="false" aria-controls="sidebar">☰</button>
 </div>
 
 
@@ -102,7 +103,7 @@
 
             <div class="dog-header">
 
-                <img src="images/wito1.jpg" alt="Wito" class="profile-pic">
+                <img loading="lazy" decoding="async" src="images/wito1.jpg?v=20261208" alt="Wito" class="profile-pic">
 
                 <h2>Wito</h2>
 
@@ -115,7 +116,7 @@
 
                     <p>
                         <strong data-translate="breedLabel">Breed:</strong>
-                        <span data-translate="breed">German Shepherd</span>
+                        <span data-translate="breedSingular">German Shepherd</span>
                     </p>
 
                 </div>
@@ -140,15 +141,15 @@
                 <button
                     type="button"
                     class="pedigree-download"
-                    onclick="openPedigree()"
+                    data-pedigree-open data-translate="viewPedigree"
                 >
                     View Pedigree
                 </button>
 
                 <a
-                    href="images/wito-pedigree.jpeg"
+                    href="images/wito-pedigree.jpeg?v=20261208"
                     class="pedigree-download"
-                    download="WITO_Cevaro_Pedigree.jpg"
+                    download="WITO_Cevaro_Pedigree.jpeg"
                 >
                     <span data-translate="downloadPedigreeImage">
                         Download Pedigree
@@ -278,18 +279,17 @@
     <div class="footer-main">
 
         <!-- BRANDING -->
-
         <div class="footer-brand">
 
             <img
-                src="images/logo.jpg"
+                src="images/logo.jpg?v=20261208"
                 alt="Haus Esposito Logo"
                 class="footer-logo"
             >
 
             <h2>HAUS ESPOSITO</h2>
 
-            <p class="footer-tagline">
+            <p class="footer-tagline" data-translate="footerTagline">
                 PASSION. INTEGRITY. RESPECT FOR THE BREED.
             </p>
 
@@ -297,7 +297,6 @@
 
 
         <!-- CONTACT -->
-
         <div class="footer-column">
 
             <h3 data-translate="contact">CONTACT</h3>
@@ -311,39 +310,38 @@
             </a>
 
             <a href="tel:+393791449435">
-                +39 379 144 9435
+                +39 379 14 49 435
             </a>
 
         </div>
 
 
         <!-- SOCIAL MEDIA & PROFILES -->
-
         <div class="footer-column">
 
             <h3 data-translate="footerFollowUs">FOLLOW US</h3>
 
             <a href="https://www.instagram.com/haus_esposito_kennel/"
-            target="_blank"
-            rel="noopener noreferrer">
+               target="_blank"
+               rel="noopener noreferrer">
                 Instagram
             </a>
 
             <a href="https://www.facebook.com/p/Haus-Esposito-Kennel-German-Shepperd-Working-Dog-61595395046702/"
-            target="_blank"
-            rel="noopener noreferrer">
+               target="_blank"
+               rel="noopener noreferrer">
                 Facebook
             </a>
 
             <a href="https://www.youtube.com/@HausEspositoKennel"
-            target="_blank"
-            rel="noopener noreferrer">
+               target="_blank"
+               rel="noopener noreferrer">
                 YouTube
             </a>
 
             <a href="https://www.working-dog.com/user/Gaetano-Esposito-581197"
-            target="_blank"
-            rel="noopener noreferrer">
+               target="_blank"
+               rel="noopener noreferrer">
                 Working-Dog
             </a>
 
@@ -353,13 +351,16 @@
 
 
     <!-- COPYRIGHT -->
-
     <div class="footer-bottom">
 
         <p>
-            © 2026 HAUS ESPOSITO.
+            &copy; <span data-year>2026</span> HAUS ESPOSITO.
             <span data-translate="footerRights">ALL RIGHTS RESERVED.</span>
         </p>
+
+        <button type="button" class="cookie-settings-btn" data-cookie-settings data-translate="cookieSettings">
+            Cookie settings
+        </button>
 
         <span data-translate="footerKennel">
             GERMAN SHEPHERD KENNEL
@@ -377,14 +378,15 @@
     <button
         type="button"
         class="pedigree-close"
-        onclick="closePedigree()"
+        data-pedigree-close
+        data-translate-aria="closeLabel"
         aria-label="Close pedigree viewer"
     >
         &times;
     </button>
 
-    <img
-        src="images/wito-pedigree.jpeg"
+    <img loading="lazy" decoding="async"
+        src="images/wito-pedigree.jpeg?v=20261208"
         alt="Wito's official pedigree"
     >
 
@@ -393,25 +395,12 @@
 
 <!-- PEDIGREE VIEWER SCRIPT -->
 
-<script>
-
-function openPedigree() {
-    const viewer = document.getElementById("pedigreeViewer");
-    viewer.showModal();
-}
-
-function closePedigree() {
-    const viewer = document.getElementById("pedigreeViewer");
-    viewer.close();
-}
-
-</script>
-
 
 <!-- SCRIPTS -->
 
-<script src="translations.js"></script>
-<script src="script.js"></script>
+
+    <script src="translations.js?v=20261208"></script>
+    <script src="script.js?v=20261208"></script>
 
 </body>
 </html>

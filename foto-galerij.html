@@ -5,12 +5,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; media-src 'self'; connect-src 'self' https://api.web3forms.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src https://www.youtube-nocookie.com; form-action https://api.web3forms.com; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
     <meta name="referrer" content="strict-origin-when-cross-origin">
 
-    <title>Haus Esposito - Photo Gallery</title>
+    <title data-translate="galleryPageTitle">Haus Esposito - Photo Gallery</title>
 
-    <link rel="icon" type="image/png" href="images/site_logo.png">
-    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="images/site_logo.png?v=20261208">
+    <link rel="stylesheet" href="style.css?v=20261208">
 </head>
 
 <body>
@@ -29,14 +30,10 @@
             <span data-translate="dogs">Our Dogs</span>
             <a href="reuen.html" data-translate="males">Males</a>
             <a href="teven.html" data-translate="females">Females</a>
+            <a href="puppys.html" data-translate="puppies">Our Puppies</a>
         </div>
 
-        <a href="puppys.html" data-translate="puppies">Our Puppies</a>
-
-        <a href="foto-galerij.html" class="active" data-translate="gallery">
-            Photo Gallery
-        </a>
-
+        <a href="foto-galerij.html" class="active" data-translate="gallery">Photo Gallery</a>
         <a href="over-ons.html" data-translate="about">About Us</a>
 
         <a href="news.html" class="news-nav-link">
@@ -52,7 +49,7 @@
     <header>
 
         <div class="logo-container">
-            <img src="images/logo.jpg" alt="Haus Esposito Logo">
+            <img src="images/logo.jpg?v=20261208" alt="Haus Esposito Logo">
 
             <div>
                 <h1>Haus Esposito</h1>
@@ -61,7 +58,7 @@
         </div>
 
         <div class="language-selector">
-            <select id="languageSelect" onchange="setLanguage(this.value)">
+            <select id="languageSelect" aria-label="Language">
                 <option value="en">English</option>
                 <option value="nl">Nederlands</option>
                 <option value="de">Deutsch</option>
@@ -73,7 +70,7 @@
 
     <!-- MENU BUTTON -->
     <div class="menu-bar">
-        <button id="menuBtn">☰</button>
+        <button id="menuBtn" type="button" aria-label="Menu" data-translate-aria="menuLabel" aria-expanded="false" aria-controls="sidebar">☰</button>
     </div>
 
     <!-- PAGE HERO -->
@@ -109,15 +106,15 @@
                 <!-- PHOTO 1 -->
                 <figure class="photo-card">
 
-                    <img
-                        src="images/queen1.jpg"
+                    <img loading="lazy" decoding="async"
+                        src="images/queen1.jpg?v=20261208"
                         alt="Queen, German Shepherd"
                     >
 
                     <figcaption>
                         <div class="media-info">
-                            <span class="media-dog">Dog: Queen</span>
-                            <span class="media-date">Date: September 2026</span>
+                            <span class="media-dog" data-translate="mediaDogQueen">Dog: Queen</span>
+                            <span class="media-date" data-translate="mediaDateSep2026">Date: September 2026</span>
                         </div>
                     </figcaption>
 
@@ -126,15 +123,15 @@
                 <!-- PHOTO 2 -->
                 <figure class="photo-card">
 
-                    <img
-                        src="images/wito_klein.jpg"
+                    <img loading="lazy" decoding="async"
+                        src="images/wito_klein.jpg?v=20261208"
                         alt="German Shepherd Wito"
                     >
 
                     <figcaption>
                         <div class="media-info">
-                            <span class="media-dog">Dog: Wito</span>
-                            <span class="media-date">Date: July 2026</span>
+                            <span class="media-dog" data-translate="mediaDogWito">Dog: Wito</span>
+                            <span class="media-date" data-translate="mediaDateJul2026">Date: July 2026</span>
                         </div>
                     </figcaption>
 
@@ -168,7 +165,7 @@
 
                     <div class="video-frame">
                         <iframe
-                            src="https://www.youtube.com/embed/5t1M-fY8Ifk"
+                            data-src="https://www.youtube-nocookie.com/embed/5t1M-fY8Ifk"
                             title="Queen Dei Realnardi - Video 1"
                             loading="lazy"
                             referrerpolicy="strict-origin-when-cross-origin"
@@ -178,12 +175,12 @@
 
                     <figcaption>
                         <div class="media-info">
-                            <span class="media-dog">Dog: Queen</span>
-                            <span class="media-date">Date: August 2026</span>
+                            <span class="media-dog" data-translate="mediaDogQueen">Dog: Queen</span>
+                            <span class="media-date" data-translate="mediaDateAug2026">Date: August 2026</span>
                         </div>
 
-                        <h3>Queen in action</h3>
-                        <p>First Protection Work Session in Italy. Working with Centro Cinofilo delle Rose.</p>
+                        <h3 data-translate="videoQueenTitle">Queen in action</h3>
+                        <p data-translate="videoQueenText1">First Protection Work Session in Italy. Working with Centro Cinofilo delle Rose.</p>
                     </figcaption>
 
                 </figure>
@@ -193,7 +190,7 @@
 
                     <div class="video-frame">
                         <iframe
-                            src="https://www.youtube.com/embed/uaFcm5fWlsw"
+                            data-src="https://www.youtube-nocookie.com/embed/uaFcm5fWlsw"
                             title="Queen Dei Realnardi - Video 2"
                             loading="lazy"
                             referrerpolicy="strict-origin-when-cross-origin"
@@ -203,12 +200,12 @@
 
                     <figcaption>
                         <div class="media-info">
-                            <span class="media-dog">Dog: Queen</span>
-                            <span class="media-date">Date: August 2026</span>
+                            <span class="media-dog" data-translate="mediaDogQueen">Dog: Queen</span>
+                            <span class="media-date" data-translate="mediaDateAug2026">Date: August 2026</span>
                         </div>
 
-                        <h3>Queen in action</h3>
-                        <p>Moments from Queen's development and activities.</p>
+                        <h3 data-translate="videoQueenTitle">Queen in action</h3>
+                        <p data-translate="videoQueenText2">Moments from Queen's development and activities.</p>
                     </figcaption>
 
                 </figure>
@@ -218,7 +215,7 @@
 
                     <div class="video-frame">
                         <iframe
-                            src="https://www.youtube.com/embed/FNv_ocXMCP4"
+                            data-src="https://www.youtube-nocookie.com/embed/FNv_ocXMCP4"
                             title="Queen Dei Realnardi - Video 3"
                             loading="lazy"
                             referrerpolicy="strict-origin-when-cross-origin"
@@ -228,12 +225,12 @@
 
                     <figcaption>
                         <div class="media-info">
-                            <span class="media-dog">Dog: Queen</span>
-                            <span class="media-date">Date: August 2026</span>
+                            <span class="media-dog" data-translate="mediaDogQueen">Dog: Queen</span>
+                            <span class="media-date" data-translate="mediaDateAug2026">Date: August 2026</span>
                         </div>
 
-                        <h3>Queen in action</h3>
-                        <p>Moments from Queen's development and activities.</p>
+                        <h3 data-translate="videoQueenTitle">Queen in action</h3>
+                        <p data-translate="videoQueenText2">Moments from Queen's development and activities.</p>
                     </figcaption>
 
                 </figure>
@@ -243,7 +240,7 @@
 
                     <div class="video-frame">
                         <iframe
-                            src="https://www.youtube.com/embed/FsrVWOjrmNk"
+                            data-src="https://www.youtube-nocookie.com/embed/FsrVWOjrmNk"
                             title="Queen Dei Realnardi - Video 4"
                             loading="lazy"
                             referrerpolicy="strict-origin-when-cross-origin"
@@ -253,12 +250,12 @@
 
                     <figcaption>
                         <div class="media-info">
-                            <span class="media-dog">Dog: Queen</span>
-                            <span class="media-date">Date: August 2026</span>
+                            <span class="media-dog" data-translate="mediaDogQueen">Dog: Queen</span>
+                            <span class="media-date" data-translate="mediaDateAug2026">Date: August 2026</span>
                         </div>
 
-                        <h3>Queen in action</h3>
-                        <p>Moments from Queen's development and activities.</p>
+                        <h3 data-translate="videoQueenTitle">Queen in action</h3>
+                        <p data-translate="videoQueenText2">Moments from Queen's development and activities.</p>
                     </figcaption>
 
                 </figure>
@@ -268,7 +265,7 @@
 
                     <div class="video-frame">
                         <iframe
-                            src="https://www.youtube.com/embed/P0plD-T7y1s"
+                            data-src="https://www.youtube-nocookie.com/embed/P0plD-T7y1s"
                             title="Queen Dei Realnardi - Video 5"
                             loading="lazy"
                             referrerpolicy="strict-origin-when-cross-origin"
@@ -278,12 +275,12 @@
 
                     <figcaption>
                         <div class="media-info">
-                            <span class="media-dog">Dog: Queen</span>
-                            <span class="media-date">Date: August 2026</span>
+                            <span class="media-dog" data-translate="mediaDogQueen">Dog: Queen</span>
+                            <span class="media-date" data-translate="mediaDateAug2026">Date: August 2026</span>
                         </div>
 
-                        <h3>Queen in action</h3>
-                        <p>Moments from Queen's development and activities.</p>
+                        <h3 data-translate="videoQueenTitle">Queen in action</h3>
+                        <p data-translate="videoQueenText2">Moments from Queen's development and activities.</p>
                     </figcaption>
 
                 </figure>
@@ -293,7 +290,7 @@
 
                     <div class="video-frame">
                         <iframe
-                            src="https://www.youtube.com/embed/djCCVRRo2zU"
+                            data-src="https://www.youtube-nocookie.com/embed/djCCVRRo2zU"
                             title="Wito Cevaro - SV Evaluation"
                             loading="lazy"
                             referrerpolicy="strict-origin-when-cross-origin"
@@ -303,12 +300,12 @@
 
                     <figcaption>
                         <div class="media-info">
-                            <span class="media-dog">Dog: Wito</span>
-                            <span class="media-date">Date: July 2026</span>
+                            <span class="media-dog" data-translate="mediaDogWito">Dog: Wito</span>
+                            <span class="media-date" data-translate="mediaDateJul2026">Date: July 2026</span>
                         </div>
 
-                        <h3>Wito's SV Evaluation</h3>
-                        <p>Wito takes part in the SV evaluation and demonstrates his abilities. He received an "Excellent" rating and a positive assessment from the judge.</p>
+                        <h3 data-translate="videoWitoSvTitle">Wito's SV Evaluation</h3>
+                        <p data-translate="videoWitoSvText">Wito takes part in the SV evaluation and demonstrates his abilities. He received an "Excellent" rating and a positive assessment from the judge.</p>
                     </figcaption>
 
                 </figure>
@@ -318,7 +315,7 @@
 
                     <div class="video-frame">
                         <iframe
-                            src="https://www.youtube.com/embed/BKEUjMGSBfk"
+                            data-src="https://www.youtube-nocookie.com/embed/BKEUjMGSBfk"
                             title="Wito Cevaro - Körung Evaluation"
                             loading="lazy"
                             referrerpolicy="strict-origin-when-cross-origin"
@@ -328,12 +325,12 @@
 
                     <figcaption>
                         <div class="media-info">
-                            <span class="media-dog">Dog: Wito</span>
-                            <span class="media-date">Date: October 2026</span>
+                            <span class="media-dog" data-translate="mediaDogWito">Dog: Wito</span>
+                            <span class="media-date" data-translate="mediaDateOct2026">Date: October 2026</span>
                         </div>
 
-                        <h3>Wito's Körung Evaluation</h3>
-                        <p>Körung in Traunstein, Bavaria, Germany. Judge: Christian Schalk.</p>
+                        <h3 data-translate="videoWitoKoerungTitle">Wito's Körung Evaluation</h3>
+                        <p data-translate="videoWitoKoerungText">Körung in Traunstein, Bavaria, Germany. Judge: Christian Schalk.</p>
                     </figcaption>
 
                 </figure>
@@ -352,14 +349,14 @@
         <div class="footer-brand">
 
             <img
-                src="images/logo.jpg"
+                src="images/logo.jpg?v=20261208"
                 alt="Haus Esposito Logo"
                 class="footer-logo"
             >
 
             <h2>HAUS ESPOSITO</h2>
 
-            <p class="footer-tagline">
+            <p class="footer-tagline" data-translate="footerTagline">
                 PASSION. INTEGRITY. RESPECT FOR THE BREED.
             </p>
 
@@ -380,44 +377,42 @@
             </a>
 
             <a href="tel:+393791449435">
-                +39 379 144 9435
+                +39 379 14 49 435
             </a>
 
         </div>
 
 
+        <!-- SOCIAL MEDIA & PROFILES -->
+        <div class="footer-column">
 
-    <!-- SOCIAL MEDIA & PROFILES -->
-    <div class="footer-column">
+            <h3 data-translate="footerFollowUs">FOLLOW US</h3>
 
-        <h3 data-translate="footerFollowUs">FOLLOW US</h3>
+            <a href="https://www.instagram.com/haus_esposito_kennel/"
+               target="_blank"
+               rel="noopener noreferrer">
+                Instagram
+            </a>
 
-        <a href="https://www.instagram.com/haus_esposito_kennel/"
-        target="_blank"
-        rel="noopener noreferrer">
-            Instagram
-        </a>
+            <a href="https://www.facebook.com/p/Haus-Esposito-Kennel-German-Shepperd-Working-Dog-61595395046702/"
+               target="_blank"
+               rel="noopener noreferrer">
+                Facebook
+            </a>
 
-        <a href="https://www.facebook.com/p/Haus-Esposito-Kennel-German-Shepperd-Working-Dog-61595395046702/"
-        target="_blank"
-        rel="noopener noreferrer">
-            Facebook
-        </a>
+            <a href="https://www.youtube.com/@HausEspositoKennel"
+               target="_blank"
+               rel="noopener noreferrer">
+                YouTube
+            </a>
 
-        <a href="https://www.youtube.com/@HausEspositoKennel"
-        target="_blank"
-        rel="noopener noreferrer">
-            YouTube
-        </a>
+            <a href="https://www.working-dog.com/user/Gaetano-Esposito-581197"
+               target="_blank"
+               rel="noopener noreferrer">
+                Working-Dog
+            </a>
 
-        <a href="https://www.working-dog.com/user/Gaetano-Esposito-581197"
-        target="_blank"
-        rel="noopener noreferrer">
-            Working-Dog
-        </a>
-
-    </div>
-
+        </div>
 
     </div>
 
@@ -426,9 +421,13 @@
     <div class="footer-bottom">
 
         <p>
-            © 2026 HAUS ESPOSITO.
+            &copy; <span data-year>2026</span> HAUS ESPOSITO.
             <span data-translate="footerRights">ALL RIGHTS RESERVED.</span>
         </p>
+
+        <button type="button" class="cookie-settings-btn" data-cookie-settings data-translate="cookieSettings">
+            Cookie settings
+        </button>
 
         <span data-translate="footerKennel">
             GERMAN SHEPHERD KENNEL
@@ -440,8 +439,10 @@
 
 
     <!-- SCRIPTS -->
-    <script src="translations.js"></script>
-    <script src="script.js"></script>
+
+
+    <script src="translations.js?v=20261208"></script>
+    <script src="script.js?v=20261208"></script>
 
 </body>
 </html>
