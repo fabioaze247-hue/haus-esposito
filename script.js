@@ -39,9 +39,19 @@
             sidebar.classList.toggle("active", open);
             overlay.classList.toggle("active", open);
             menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+
+            // A closed menu must not be reachable with the keyboard.
+            sidebar.inert = !open;
+
+            if (open) {
+                const firstLink = sidebar.querySelector("a");
+                if (firstLink) firstLink.focus();
+            }
         }
 
         if (menuBtn && sidebar && overlay) {
+
+            sidebar.inert = !sidebar.classList.contains("active");
 
             menuBtn.addEventListener("click", function () {
                 setSidebar(!sidebar.classList.contains("active"));
@@ -49,6 +59,7 @@
 
             overlay.addEventListener("click", function () {
                 setSidebar(false);
+                menuBtn.focus();
             });
 
             document.addEventListener("keydown", function (event) {
@@ -216,12 +227,24 @@
         const banner = document.createElement("div");
         banner.className = "cookie-banner";
         banner.setAttribute("role", "dialog");
+        banner.setAttribute("aria-label", "Cookies");
         banner.setAttribute("aria-live", "polite");
         banner.hidden = true;
 
         const bannerText = document.createElement("p");
-        bannerText.dataset.translate = "cookieText";
-        bannerText.textContent = "This website stores your language choice on your device. With your permission we use Google Analytics to count visits and we load YouTube videos. These may set cookies.";
+
+        const bannerMessage = document.createElement("span");
+        bannerMessage.dataset.translate = "cookieText";
+        bannerMessage.textContent = "This website stores your language choice on your device. With your permission we use Google Analytics to count visits and we load YouTube videos. These may set cookies.";
+
+        const bannerLink = document.createElement("a");
+        bannerLink.href = "cookies.html";
+        bannerLink.dataset.translate = "cookieMore";
+        bannerLink.textContent = "Cookie policy";
+
+        bannerText.appendChild(bannerMessage);
+        bannerText.appendChild(document.createTextNode(" "));
+        bannerText.appendChild(bannerLink);
 
         const options = document.createElement("div");
         options.className = "cookie-options";
@@ -313,7 +336,7 @@
                 if (!analyticsLoaded) {
                     analyticsLoaded = true;
                     const script = document.createElement("script");
-                    script.src = "analytics.js?v=20261208";
+                    script.src = "analytics.js?v=20261212";
                     script.async = true;
                     document.head.appendChild(script);
                 }

@@ -50,7 +50,9 @@ header {
     transform: scale(1.05);
 }
 
-.logo-container h1 {
+.logo-container h1,
+
+.logo-container .site-title {
     font-size: 2rem;
     font-weight: 700;
 }
@@ -335,7 +337,7 @@ header {
 .hero-buttons a {
     text-decoration: none;
     background: #c7a86d;
-    color: white;
+    color: #111;
     padding: 15px 28px;
     border-radius: 10px;
     font-weight: 600;
@@ -578,7 +580,9 @@ footer {
         height: 70px;
     }
 
-    .logo-container h1 {
+    .logo-container h1,
+
+    .logo-container .site-title {
         font-size: 1.5rem;
     }
 
@@ -1734,7 +1738,7 @@ footer {
 
 .footer-tagline {
     color: #c7a86d;
-    font-size: 10px;
+    font-size: 12px;
     letter-spacing: 2px;
     line-height: 1.8;
 }
@@ -1782,8 +1786,8 @@ footer {
 
 .footer-bottom p,
 .footer-bottom span {
-    color: #777;
-    font-size: 10px;
+    color: #a3a3a3;
+    font-size: 12px;
     letter-spacing: 1.5px;
     margin: 0;
 }
@@ -1829,7 +1833,9 @@ footer {
         height: 70px;
     }
 
-    .logo-container h1 {
+    .logo-container h1,
+
+    .logo-container .site-title {
         font-size: 1.5rem;
     }
 
@@ -2106,7 +2112,9 @@ footer {
         gap: 12px;
     }
 
-    .logo-container h1 {
+    .logo-container h1,
+
+    .logo-container .site-title {
         font-size: clamp(1.2rem, 5vw, 1.5rem);
         white-space: nowrap;
     }
@@ -2349,9 +2357,9 @@ footer {
     background: none;
     border: none;
     padding: 0;
-    color: #777;
+    color: #a3a3a3;
     font: inherit;
-    font-size: 10px;
+    font-size: 12px;
     letter-spacing: 1.5px;
     text-transform: uppercase;
     text-decoration: underline;
@@ -2455,3 +2463,273 @@ footer {
     height: 18px;
     accent-color: #c7a86d;
 }
+
+/* ========================================
+   ACCESSIBILITY / MARKUP ADDITIONS
+======================================== */
+
+picture {
+    display: contents;
+}
+
+.logo-container .site-title {
+    margin: 0;
+}
+
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 12px;
+    z-index: 10001;
+    padding: 12px 18px;
+    background: #c7a86d;
+    color: #111;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 0 0 8px 8px;
+}
+
+.skip-link:focus {
+    top: 0;
+}
+
+main:focus {
+    outline: none;
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+select:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+.language-selector select:focus-visible,
+#contactForm input:focus-visible,
+#contactForm textarea:focus-visible {
+    outline: 2px solid #111;
+    outline-offset: 0;
+    box-shadow: 0 0 0 5px #c7a86d;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}
+
+/* Darker gold for small text on light backgrounds (contrast) */
+
+.about-preview .eyebrow,
+.contact-preview .eyebrow,
+.gallery-title .eyebrow,
+.contact-card .eyebrow,
+.news-date,
+.wito-eyebrow,
+.about-eyebrow,
+.wito-highlight,
+.about-signature p {
+    color: #7a5b25;
+}
+
+.about-preview .eyebrow,
+.contact-preview .eyebrow,
+.gallery-title .eyebrow,
+.contact-card .eyebrow {
+    color: #7a5b25 !important;
+}
+
+.video-card .video-frame .video-consent p {
+    color: #ddd;
+}
+
+/* ========================================
+   LEGAL PAGES, FORM CONSENT, ACCESSIBILITY
+======================================== */
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.legal-lang {
+    display: none;
+}
+
+html:not([lang="nl"]) .legal-lang[data-lang="en"],
+html[lang="nl"] .legal-lang[data-lang="nl"] {
+    display: block;
+}
+
+.legal-note {
+    display: none;
+    padding: 14px 18px;
+    margin-bottom: 10px;
+    background: #f8f5ef;
+    border-left: 4px solid #7a5b25;
+    color: #333;
+}
+
+html[lang="de"] .legal-note,
+html[lang="it"] .legal-note {
+    display: block;
+}
+
+.legal-updated {
+    color: #444;
+    margin-bottom: 10px;
+}
+
+.legal-list {
+    margin: 0 0 15px 22px;
+    padding: 0;
+    color: #444;
+    line-height: 1.8;
+}
+
+.legal-list li {
+    margin-bottom: 10px;
+}
+
+.about-section p,
+.legal-list,
+.legal-list li {
+    color: #444;
+}
+
+.about-section a {
+    color: #7a5b25;
+    text-decoration: underline;
+}
+
+.todo {
+    background: #fff3cd;
+    color: #7a1f1f;
+    font-weight: 700;
+    padding: 0 4px;
+    border-radius: 4px;
+}
+
+.legal-table-wrap {
+    overflow-x: auto;
+}
+
+.legal-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .95rem;
+    color: #333;
+}
+
+.legal-table caption {
+    text-align: left;
+    padding-bottom: 8px;
+    font-weight: 700;
+}
+
+.legal-table th,
+.legal-table td {
+    padding: 10px 12px;
+    border: 1px solid #e0d8c8;
+    text-align: left;
+    vertical-align: top;
+}
+
+.legal-table thead th {
+    background: #f8f5ef;
+}
+
+.footer-legal {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 22px 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 26px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.footer-legal a {
+    color: #bdbdbd;
+    font-size: 13px;
+    text-decoration: underline;
+}
+
+.footer-legal a:hover,
+.footer-legal a:focus-visible {
+    color: #c7a86d;
+}
+
+#contactForm .form-consent .consent-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    cursor: pointer;
+    font-size: .95rem;
+    line-height: 1.6;
+}
+
+#contactForm .form-consent .consent-label input[type="checkbox"] {
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    margin: 2px 0 0;
+    flex: none;
+    accent-color: #7a5b25;
+}
+
+#contactForm .form-consent a {
+    color: #7a5b25;
+    text-decoration: underline;
+}
+
+.cookie-banner p a {
+    color: #c7a86d;
+    text-decoration: underline;
+}
+
+.legal-lang strong {
+    color: #5f4519;
+}
+
+.page-hero h1,
+.page-hero-content h1 {
+    overflow-wrap: anywhere;
+}
+
+.about-section a,
+.about-section li,
+.about-section p {
+    overflow-wrap: anywhere;
+}
+/* Plak dit ONDERAAN style.css */
+
+/* Weigeren even opvallend als accepteren */
+.cookie-banner .cookie-actions .cookie-btn { background: #c7a86d; color: #111; }
+
+/* Dichtgeklapte hondeninfo niet bereikbaar met Tab of schermlezer */
+.dog-details { visibility: hidden; transition: max-height .5s ease, visibility .5s; }
+.dog-box.active .dog-details { visibility: visible; }
+
+/* Beter contrast */
+#contactForm input::placeholder, #contactForm textarea::placeholder { color: #6b6b6b; }
+.age { color: #7a5b25; }
+
+/* Geen verzoek meer naar de map IMG */
+.hero { background-image: linear-gradient(rgba(0,0,0,.45), rgba(0,0,0,.45)), url("images/hero.jpg?v=20261207"); }
