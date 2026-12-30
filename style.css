@@ -310,9 +310,7 @@ header {
 .hero {
     height: 85vh;
     background:
-        linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),
-        url("IMG/hero.jpg?v=20261207"),
-        url("images/hero.jpg?v=20261207");
+        linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45));
     background-size: cover;
     background-position: center;
     display: flex;
@@ -2730,6 +2728,3 @@ html[lang="it"] .legal-note {
 /* Beter contrast */
 #contactForm input::placeholder, #contactForm textarea::placeholder { color: #6b6b6b; }
 .age { color: #7a5b25; }
-
-/* Geen verzoek meer naar de map IMG */
-.hero { background-image: linear-gradient(rgba(0,0,0,.45), rgba(0,0,0,.45)), url("images/hero.jpg?v=20261207"); }
