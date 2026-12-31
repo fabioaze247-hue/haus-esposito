@@ -2728,3 +2728,18 @@ html[lang="it"] .legal-note {
 /* Beter contrast */
 #contactForm input::placeholder, #contactForm textarea::placeholder { color: #6b6b6b; }
 .age { color: #7a5b25; }
+
+/* Dekreu-pagina, WhatsApp, menu-animatie */
+.stud-intro { display: flex; flex-wrap: wrap; gap: 30px; align-items: center; }
+.stud-intro img { width: 240px; max-width: 100%; height: auto; border-radius: 15px; border: 3px solid #c7a86d; }
+.stud-pedigree { width: 100%; height: auto; }
+.wa-float { position: fixed; right: 16px; bottom: 16px; z-index: 9000; padding: 13px 20px; border-radius: 50px; background: #075e54; color: #fff; font-weight: 700; text-decoration: none; box-shadow: 0 6px 20px rgba(0,0,0,.3); }
+#menuBtn[aria-expanded="true"] { transform: rotate(90deg); }
+@media (prefers-reduced-motion: no-preference) {
+    #sidebar.active > a, #sidebar.active .submenu { animation: menuIn .35s ease both; }
+    #sidebar.active > :nth-child(3) { animation-delay: .05s; }
+    #sidebar.active > :nth-child(4) { animation-delay: .1s; }
+    #sidebar.active > :nth-child(5) { animation-delay: .15s; }
+    #sidebar.active > :nth-child(n+6) { animation-delay: .2s; }
+}
+@keyframes menuIn { from { opacity: 0; transform: translateX(-18px); } }

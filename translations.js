@@ -1,6 +1,9 @@
 
 const translations = {
     en: {
+        studNav: "Stud dog",
+        studTitle: "Wito Cevaro at stud",
+        studPedigree: "Pedigree",
         // NAVIGATION
         home: "Home",
         dogs: "Our Dogs",
@@ -279,6 +282,9 @@ witoContactButton: "Contact Haus Esposito",
     },
 
     nl: {
+        studNav: "Dekreu",
+        studTitle: "Dekreu Wito Cevaro",
+        studPedigree: "Stamboom",
         // NAVIGATIE
         home: "Home",
         dogs: "Onze Honden",
@@ -557,6 +563,9 @@ witoContactButton: "Contact Haus Esposito",
     },
 
     de: {
+        studNav: "Deckrüde",
+        studTitle: "Deckrüde Wito Cevaro",
+        studPedigree: "Stammbaum",
         // NAVIGATION
         home: "Startseite",
         dogs: "Unsere Hunde",
@@ -834,6 +843,9 @@ witoContactButton: "Contact Haus Esposito",
     },
 
     it: {
+        studNav: "Stallone",
+        studTitle: "Wito Cevaro per la monta",
+        studPedigree: "Pedigree",
         // NAVIGAZIONE
         home: "Home",
         dogs: "I Nostri Cani",
