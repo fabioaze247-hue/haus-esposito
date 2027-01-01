@@ -35,13 +35,15 @@
         const sidebar = document.getElementById("sidebar");
         const overlay = document.getElementById("overlay");
 
+        const wide = window.matchMedia("(min-width: 1100px)");
+
         function setSidebar(open) {
             sidebar.classList.toggle("active", open);
             overlay.classList.toggle("active", open);
             menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
 
             // A closed menu must not be reachable with the keyboard.
-            sidebar.inert = !open;
+            sidebar.inert = !open && !wide.matches;
 
             if (open) {
                 const firstLink = sidebar.querySelector("a");
@@ -51,7 +53,9 @@
 
         if (menuBtn && sidebar && overlay) {
 
-            sidebar.inert = !sidebar.classList.contains("active");
+            const syncMenu = function () { sidebar.inert = !wide.matches && !sidebar.classList.contains("active"); };
+            syncMenu();
+            wide.addEventListener("change", function () { setSidebar(false); syncMenu(); });
 
             menuBtn.addEventListener("click", function () {
                 setSidebar(!sidebar.classList.contains("active"));
@@ -137,6 +141,21 @@
 
         }
 
+
+        // Rustig inschuiven bij het scrollen
+        if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            const seen = new IntersectionObserver(function (entries) {
+                entries.filter(function (e) { return e.isIntersecting; }).forEach(function (e, i) {
+                    e.target.style.transitionDelay = (i * 0.15) + "s";
+                    e.target.classList.add("shown");
+                    seen.unobserve(e.target);
+                });
+            }, { rootMargin: "0px 0px -10% 0px" });
+            document.querySelectorAll(".dog-card, .dog-box, .preview-container, .page-card, .puppy-card, .contact-card, .news-card, .photo-card, .video-card, .footer-main").forEach(function (el) {
+                el.classList.add("reveal");
+                seen.observe(el);
+            });
+        }
 
         // =========================
         // FOOTER YEAR
@@ -262,13 +281,46 @@
         bannerActions.appendChild(saveButton);
         bannerActions.appendChild(acceptButton);
 
+        const logo = document.createElement("img");
+        logo.src = "images/logo.jpg?v=20261212";
+        logo.alt = "";
+        logo.className = "cookie-logo";
+        const title = document.createElement("h2");
+        title.dataset.translate = "cookieTitle";
+        title.textContent = "Welcome to Haus Esposito";
+        banner.appendChild(logo);
+        banner.appendChild(title);
         banner.appendChild(bannerText);
         banner.appendChild(options);
         banner.appendChild(bannerActions);
         document.body.appendChild(banner);
 
+        const infocookieStatsInfo = document.createElement("small");
+        infocookieStatsInfo.dataset.translate = "cookieStatsInfo";
+        document.getElementById("consentAnalytics").parentNode.appendChild(infocookieStatsInfo);
+
+        const infocookieVideosInfo = document.createElement("small");
+        infocookieVideosInfo.dataset.translate = "cookieVideosInfo";
+        document.getElementById("consentYoutube").parentNode.appendChild(infocookieVideosInfo);
+
         const analyticsBox = document.getElementById("consentAnalytics");
         const youtubeBox = document.getElementById("consentYoutube");
+
+        // Block the page until a choice is made (the policy pages stay readable)
+        const policyPage = /^(cookies|privacy)$/.test(currentPage);
+
+        function showBanner(show) {
+            const block = show && !policyPage;
+            banner.hidden = !show;
+            banner.classList.toggle("modal", block);
+            banner.setAttribute("aria-modal", block ? "true" : "false");
+            document.body.classList.toggle("consent-lock", block);
+            Array.prototype.forEach.call(document.body.children, function (child) {
+                if (child === banner || child === sidebar) return;
+                child.inert = block;
+            });
+            if (sidebar) sidebar.inert = block || (!window.matchMedia("(min-width: 1100px)").matches && !sidebar.classList.contains("active"));
+        }
 
         // Videos
 
@@ -387,14 +439,14 @@
         function setConsent(value) {
             consent = { analytics: value.analytics === true, youtube: value.youtube === true };
             writeStorage(CONSENT_KEY, JSON.stringify(consent));
-            banner.hidden = true;
+            showBanner(false);
             applyConsent();
         }
 
         function openBanner() {
             analyticsBox.checked = !!(consent && consent.analytics);
             youtubeBox.checked = !!(consent && consent.youtube);
-            banner.hidden = false;
+            showBanner(true);
             retranslate();
             acceptButton.focus();
         }
@@ -410,7 +462,7 @@
         });
 
         if (consent === null) {
-            banner.hidden = false;
+            showBanner(true);
         }
 
         applyConsent();

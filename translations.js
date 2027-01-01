@@ -1,6 +1,9 @@
 
 const translations = {
     en: {
+        cookieTitle: "Welcome to Haus Esposito",
+        cookieStatsInfo: "This shows us how many visitors the site has.",
+        cookieVideosInfo: "This lets you watch the videos of our dogs here.",
         studNav: "Stud dog",
         studTitle: "Wito Cevaro at stud",
         studPedigree: "Pedigree",
@@ -282,6 +285,9 @@ witoContactButton: "Contact Haus Esposito",
     },
 
     nl: {
+        cookieTitle: "Welkom bij Haus Esposito",
+        cookieStatsInfo: "Zo zien we hoeveel bezoekers de site heeft.",
+        cookieVideosInfo: "Zo kun je de video’s van onze honden hier bekijken.",
         studNav: "Dekreu",
         studTitle: "Dekreu Wito Cevaro",
         studPedigree: "Stamboom",
@@ -563,6 +569,9 @@ witoContactButton: "Contact Haus Esposito",
     },
 
     de: {
+        cookieTitle: "Willkommen bei Haus Esposito",
+        cookieStatsInfo: "So sehen wir, wie viele Besucher die Website hat.",
+        cookieVideosInfo: "So kannst du die Videos unserer Hunde hier ansehen.",
         studNav: "Deckrüde",
         studTitle: "Deckrüde Wito Cevaro",
         studPedigree: "Stammbaum",
@@ -843,6 +852,9 @@ witoContactButton: "Contact Haus Esposito",
     },
 
     it: {
+        cookieTitle: "Benvenuto da Haus Esposito",
+        cookieStatsInfo: "Così vediamo quanti visitatori ha il sito.",
+        cookieVideosInfo: "Così puoi guardare qui i video dei nostri cani.",
         studNav: "Stallone",
         studTitle: "Wito Cevaro per la monta",
         studPedigree: "Pedigree",

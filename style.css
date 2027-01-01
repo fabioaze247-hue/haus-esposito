@@ -2743,3 +2743,85 @@ html[lang="it"] .legal-note {
     #sidebar.active > :nth-child(n+6) { animation-delay: .2s; }
 }
 @keyframes menuIn { from { opacity: 0; transform: translateX(-18px); } }
+
+/* ===== Nieuwe stijl: zwart en goud met zijbalk ===== */
+@font-face { font-family: "Cormorant"; src: url("fonts/cormorant-garamond-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+body, .about-preview, .contact-preview, .contact-page, .menu-bar, header, footer.site-footer { background: #111; color: #f7f4ed; }
+header { box-shadow: none; border-bottom: 1px solid rgba(199,168,109,.5); }
+.menu-bar { box-shadow: none; padding-block: 12px; }
+#menuBtn { background: #111; color: #c7a86d; border: 1px solid #c7a86d; }
+#sidebar { border-right: 1px solid #c7a86d; }
+.page-hero { background: #111; border-bottom: 1px solid rgba(199,168,109,.35); }
+.hero { background: #111; border-bottom: 1px solid rgba(199,168,109,.35); }
+.dog-card, .dog-box, .page-card, .puppy-card, .contact-card, .contact-item, .contact-item:hover, .news-card, .photo-card, .video-card, .preview-container, .contact-preview .preview-container, .about-signature, .wito-stud, .legal-note, .legal-table thead th, #formStatus, .media-date {
+    background: #161513; color: #f7f4ed; border: 1px solid rgba(199,168,109,.55); border-radius: 2px; box-shadow: none; }
+main h1, main h2, main h3, main h4, .hero h1 { font-family: "Cormorant", Georgia, serif; font-weight: 500; color: #c7a86d !important; }
+main p, main li, main td, main th, main caption, main label, main figcaption, main strong, main .about-signature span, .contact-preview .preview-container p, #contactForm label, .legal-table, .legal-list, .legal-updated { color: #ece7dc !important; }
+main .eyebrow, main .about-eyebrow, main .wito-eyebrow, main .news-date, main .wito-highlight, main .about-signature p, main .age { color: #c7a86d !important; }
+main a:not([class]), .about-section a, #contactForm .form-consent a { color: #c7a86d !important; text-decoration: underline; }
+#contactForm input, #contactForm textarea, #contactForm input:focus, #contactForm textarea:focus { background: #0c0c0c; color: #f7f4ed; border-color: #6d5f42; }
+#contactForm input::placeholder, #contactForm textarea::placeholder { color: #a39d90; }
+.more-btn, .pedigree-actions button, .news-arrow, .puppy-card a, .wito-contact-btn, .media-dog, #contactForm button.preview-btn { background: #c7a86d; color: #111; border-color: #c7a86d; }
+.achievements li { border-color: rgba(199,168,109,.25); }
+a:focus-visible, button:focus-visible, summary:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid #fff; }
+/* Foto's in hun eigen verhouding */
+.dogs { grid-template-columns: minmax(0,1.602fr) minmax(0,.834fr); align-items: start; }
+.dog-card img, .dog-image img, .photo-card img { height: auto; aspect-ratio: auto; object-fit: contain; }
+.photo-grid { align-items: start; }
+
+@media (min-width: 1100px) {
+    body { padding-left: 300px; }
+    #sidebar { left: 0; width: 300px; box-shadow: none; }
+    .menu-bar, #overlay { display: none; }
+}
+@media (max-width: 768px) {
+    .dogs { grid-template-columns: minmax(0,1fr); padding: 40px 0; gap: 24px; }
+    .page-hero { min-height: 0; padding: 40px 6%; }
+    .page-hero h1 { font-size: 2.6rem; }
+    .hero { height: 60vh; padding: 0 16px; }
+    .hero h1 { font-size: 2.7rem; }
+    .page-content, .puppy-info, .news-container { padding-block: 32px; }
+}
+
+/* Cookievenster */
+.cookie-banner { border-radius: 2px; border-color: #c7a86d; max-height: 92vh; overflow-y: auto; }
+.cookie-banner.modal { top: 50%; bottom: auto; transform: translateY(-50%); max-width: 560px; justify-content: center; text-align: center; padding: 30px; }
+.cookie-banner h2 { flex: 1 1 100%; font: 500 2rem "Cormorant", Georgia, serif; color: #c7a86d; }
+.cookie-logo { display: none; }
+.cookie-banner.modal .cookie-logo { display: block; width: 84px; height: 84px; border-radius: 50%; }
+.cookie-banner.modal p { flex: 1 1 100%; }
+.cookie-option { flex: 1 1 100%; display: grid; grid-template-columns: auto 1fr; text-align: left; border: 1px solid rgba(199,168,109,.4); padding: 12px 14px; }
+.cookie-option small { grid-column: 2; color: #bdb8ad; font-size: 13px; }
+.cookie-actions { flex: 1 1 100%; justify-content: center; }
+.cookie-actions .cookie-btn { flex: 1 1 140px; }
+body.consent-lock { overflow: hidden; }
+body.consent-lock > :not(.cookie-banner) { filter: blur(7px) brightness(.45); }
+body main .eyebrow.eyebrow { color: #c7a86d !important; }
+body main .hero-buttons a, body main .puppy-card a { color: #111 !important; text-decoration: none; }
+@media (max-width: 600px) {
+    .cookie-banner.modal { padding: 16px; gap: 10px; font-size: 13px; }
+    .cookie-banner.modal .cookie-logo { width: 52px; height: 52px; }
+    .cookie-banner h2 { font-size: 1.5rem; }
+    .cookie-option { padding: 8px 10px; }
+    .cookie-actions { gap: 8px; }
+    .cookie-actions .cookie-btn { flex: 1 1 100%; padding: 9px; }
+}
+
+/* Grotere WhatsApp-knop met zwaaiend handje */
+.wa-float { display: flex; align-items: center; gap: 10px; padding: 16px 26px; font-size: 18px; border: 2px solid #c7a86d; }
+.wa-float::before { content: "👋" / ""; font-size: 30px; line-height: 1; transform-origin: 70% 80%; }
+@media (prefers-reduced-motion: no-preference) {
+    .wa-float::before { animation: wave 2.5s ease-in-out infinite; }
+}
+@keyframes wave { 0%, 60%, 100% { transform: rotate(0); } 10%, 30% { transform: rotate(18deg); } 20%, 40% { transform: rotate(-10deg); } }
+
+/* Scroll- en openingsanimaties */
+.reveal { opacity: 0; translate: 0 50px; transition: opacity .9s ease, translate .9s ease, transform .3s ease; }
+.reveal.shown { opacity: 1; translate: 0 0; }
+@media (prefers-reduced-motion: no-preference) {
+    .hero h1 { animation: rise 1.1s ease both; }
+    .hero-content::before { content: ""; display: block; height: 1px; width: 160px; margin: 0 auto 28px; background: #c7a86d; animation: line 1.4s ease both; }
+    .hero-buttons { animation: rise 1.1s .4s ease both; }
+}
+@keyframes rise { from { opacity: 0; translate: 0 30px; } }
+@keyframes line { from { width: 0; } }
