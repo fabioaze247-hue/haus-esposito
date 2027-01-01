@@ -270,7 +270,7 @@ witoContactButton: "Contact Haus Esposito",
         queenIntro1: "is our",
         queenFullyBlack: "fully black German Shepherd",
         queenIntro2: "and we look forward to seeing her grow and develop.",
-        queenIntro3: "At just 10 months old, Queen is a young German Shepherd with a striking, fully black coat and a pedigree rooted in working lines. She is a special part of our family and of the journey we are building with Haus Esposito Kennel.",
+        queenIntro3: "At just {age} old, Queen is a young German Shepherd with a striking, fully black coat and a pedigree rooted in working lines. She is a special part of our family and of the journey we are building with Haus Esposito Kennel.",
         queenPedigree: "HER PEDIGREE",
         queenPedigreeTitle: "Working-Line Heritage",
         queenPedigree1: "Queen's ancestry includes established German Shepherd bloodlines, with names such as",
@@ -471,7 +471,7 @@ witoContactButton: "Contact Haus Esposito",
         queenIntro1: "is onze",
         queenFullyBlack: "volledig zwarte Duitse herder",
         queenIntro2: "en we kijken ernaar uit om haar te zien opgroeien en ontwikkelen.",
-        queenIntro3: "Met haar amper 10 maanden is Queen een jonge Duitse herder met een opvallende, volledig zwarte vacht en een stamboom die geworteld is in werklijnen. Ze is een bijzonder deel van onze familie en van het traject dat we met Haus Esposito Kennel opbouwen.",
+        queenIntro3: "Met haar amper {age} is Queen een jonge Duitse herder met een opvallende, volledig zwarte vacht en een stamboom die geworteld is in werklijnen. Ze is een bijzonder deel van onze familie en van het traject dat we met Haus Esposito Kennel opbouwen.",
         queenPedigree: "HAAR STAMBOOM",
         queenPedigreeTitle: "Afkomst uit werklijnen",
         queenPedigree1: "Queen's afstamming omvat gevestigde Duitse herderbloedlijnen, met namen zoals",
@@ -754,7 +754,7 @@ witoContactButton: "Contact Haus Esposito",
         queenIntro1: "ist unsere",
         queenFullyBlack: "vollständig schwarze Deutsche Schäferhündin",
         queenIntro2: "und wir freuen uns darauf, ihre Entwicklung mitzuerleben.",
-        queenIntro3: "Mit gerade einmal 10 Monaten ist Queen eine junge Deutsche Schäferhündin mit einem beeindruckenden, vollständig schwarzen Fell und einem Stammbaum aus bewährten Arbeitslinien. Sie ist ein besonderer Teil unserer Familie und unseres gemeinsamen Weges mit dem Haus Esposito Kennel.",
+        queenIntro3: "Mit gerade einmal {age} ist Queen eine junge Deutsche Schäferhündin mit einem beeindruckenden, vollständig schwarzen Fell und einem Stammbaum aus bewährten Arbeitslinien. Sie ist ein besonderer Teil unserer Familie und unseres gemeinsamen Weges mit dem Haus Esposito Kennel.",
         queenPedigree: "IHR STAMMBAUM",
         queenPedigreeTitle: "Abstammung aus Arbeitslinien",
         queenPedigree1: "Queens Abstammung umfasst etablierte Deutsche-Schäferhund-Blutlinien mit Namen wie",
@@ -1037,7 +1037,7 @@ witoContactButton: "Contact Haus Esposito",
         queenIntro1: "è la nostra",
         queenFullyBlack: "pastore tedesco completamente nero",
         queenIntro2: "e non vediamo l'ora di vederla crescere e svilupparsi.",
-        queenIntro3: "A soli 10 mesi, Queen è una giovane pastore tedesco dal mantello completamente nero e suggestivo, con un pedigree radicato nelle linee da lavoro. È una parte speciale della nostra famiglia e del percorso che stiamo costruendo con Haus Esposito Kennel.",
+        queenIntro3: "A soli {age}, Queen è una giovane pastore tedesco dal mantello completamente nero e suggestivo, con un pedigree radicato nelle linee da lavoro. È una parte speciale della nostra famiglia e del percorso che stiamo costruendo con Haus Esposito Kennel.",
         queenPedigree: "IL SUO PEDIGREE",
         queenPedigreeTitle: "Origini da linee da lavoro",
         queenPedigree1: "La genealogia di Queen comprende importanti linee di sangue del Pastore Tedesco, con nomi come",
@@ -1142,6 +1142,31 @@ witoContactButton: "Contact Haus Esposito",
 
 // Storage can be blocked by the browser (private mode, strict privacy
 // settings). Every access is wrapped so the site keeps working.
+
+// ===== Leeftijd van Queen: wordt automatisch berekend =====
+(function () {
+    var now = new Date();
+    function age(lang, born) {
+    var total = (now.getFullYear() - born.getFullYear()) * 12 + now.getMonth() - born.getMonth() - (now.getDate() < born.getDate() ? 1 : 0);
+    var y = Math.floor(total / 12), m = total % 12;
+    var w = words[lang], parts = [];
+    if (y) parts.push(y + " " + w[y === 1 ? 0 : 1]);
+    if (m || !y) parts.push(m + " " + w[m === 1 ? 2 : 3]);
+    return { y: y, m: m, text: parts.join(" " + w[4] + " ") };
+    }
+    var words = { en: ["year", "years", "month", "months", "and"], nl: ["jaar", "jaar", "maand", "maanden", "en"], de: ["Jahr", "Jahren", "Monat", "Monaten", "und"], it: ["anno", "anni", "mese", "mesi", "e"] };
+    var labels = { en: "Age:", nl: "Leeftijd:", de: "Alter:", it: "Età:" };
+    Object.keys(words).forEach(function (lang) {
+        var queen = age(lang, new Date(2025, 11, 22)); // Queen: 22 december 2025 (maand 11 = december)
+        var wito = age(lang, new Date(2024, 6, 7));    // Wito: 7 juli 2024 (maand 6 = juli)
+        var text = translations[lang].queenIntro3.replace("{age}", queen.text);
+        if (lang === "it" && (queen.y === 1 || (!queen.y && queen.m === 1))) text = text.replace("A soli", "A solo");
+        translations[lang].queenIntro3 = text;
+        translations[lang].ageLabel = labels[lang];
+        // in de gegevenslijst is "Jahre" juist, niet "Jahren"
+        translations[lang].witoAge = lang === "de" ? wito.text.replace("Jahren", "Jahre").replace("Monaten", "Monate") : wito.text;
+    });
+})();
 
 function readStorage(key) {
     try {
