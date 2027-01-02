@@ -142,6 +142,166 @@
         }
 
 
+        // =========================
+        // PHOTO LIGHTBOX
+        // =========================
+        // Click (or Enter/Space) on a photo: it opens large on a dark
+        // background. Escape, the close button or a click closes it again.
+
+        const zoomThumbs = Array.prototype.slice.call(document.querySelectorAll(
+            ".photo-card img, .profile-pic, .stud-intro img, a[href*='pedigree'] > img"
+        ));
+
+        if (zoomThumbs.length && typeof HTMLDialogElement !== "undefined") {
+
+            const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+            const box = document.createElement("dialog");
+            box.className = "lightbox";
+            box.setAttribute("aria-label", "Enlarged photo");
+            box.dataset.translateAria = "lightboxLabel";
+
+            const figure = document.createElement("figure");
+            const bigImage = document.createElement("img");
+            const caption = document.createElement("figcaption");
+            figure.appendChild(bigImage);
+            figure.appendChild(caption);
+
+            const closeBox = document.createElement("button");
+            closeBox.type = "button";
+            closeBox.className = "lightbox-close";
+            closeBox.textContent = "\u00d7";
+            closeBox.setAttribute("aria-label", "Close");
+            closeBox.dataset.translateAria = "closeLabel";
+
+            box.appendChild(closeBox);
+            box.appendChild(figure);
+            document.body.appendChild(box);
+            retranslate();
+
+            let activeThumb = null;
+            let closing = false;
+
+            function offset(from, to) {
+                return "translate(" + (from.left + from.width / 2 - (to.left + to.width / 2)) + "px, " +
+                    (from.top + from.height / 2 - (to.top + to.height / 2)) + "px) scale(" + (from.width / to.width) + ")";
+            }
+
+            function inView(rect) {
+                return rect.width > 0 && rect.bottom > 0 && rect.top < window.innerHeight &&
+                    rect.right > 0 && rect.left < window.innerWidth;
+            }
+
+            function openBox(thumb) {
+
+                if (box.open || closing) return;
+
+                activeThumb = thumb;
+                bigImage.alt = thumb.alt || "";
+                caption.textContent = thumb.alt || "";
+                caption.hidden = !thumb.alt;
+                box.classList.toggle("wide", thumb.naturalWidth > 0 && thumb.naturalWidth / thumb.naturalHeight > 1.8);
+                bigImage.src = thumb.currentSrc || thumb.src;
+
+                const ready = typeof bigImage.decode === "function"
+                    ? bigImage.decode().catch(function () { })
+                    : Promise.resolve();
+
+                ready.then(function () {
+
+                    box.showModal();
+
+                    const from = thumb.getBoundingClientRect();
+                    const to = bigImage.getBoundingClientRect();
+
+                    if (!reduceMotion.matches && !box.classList.contains("wide") && inView(from) && to.width > 0) {
+                        bigImage.style.transition = "none";
+                        bigImage.style.transform = offset(from, to);
+                        void bigImage.offsetWidth;
+                        bigImage.style.transition = "";
+                    }
+
+                    requestAnimationFrame(function () {
+                        box.classList.add("visible");
+                        bigImage.style.transform = "";
+                    });
+
+                });
+
+            }
+
+            function closeLightbox() {
+
+                if (!box.open || closing) return;
+
+                closing = true;
+                box.classList.remove("visible");
+
+                if (!reduceMotion.matches && activeThumb && !box.classList.contains("wide")) {
+                    const from = activeThumb.getBoundingClientRect();
+                    const to = bigImage.getBoundingClientRect();
+                    if (inView(from) && to.width > 0) {
+                        bigImage.style.transform = offset(from, to);
+                    }
+                }
+
+                window.setTimeout(function () {
+                    box.close();
+                    bigImage.style.transform = "";
+                    closing = false;
+                }, reduceMotion.matches ? 0 : 380);
+
+            }
+
+            box.addEventListener("cancel", function (event) {
+                event.preventDefault();
+                closeLightbox();
+            });
+
+            box.addEventListener("click", function (event) {
+                if (event.target !== caption) closeLightbox();
+            });
+
+            closeBox.addEventListener("click", function (event) {
+                event.stopPropagation();
+                closeLightbox();
+            });
+
+            zoomThumbs.forEach(function (thumb) {
+
+                const link = thumb.parentElement && thumb.parentElement.tagName === "A" ? thumb.parentElement : null;
+
+                if (link) {
+
+                    link.addEventListener("click", function (event) {
+                        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+                        event.preventDefault();
+                        openBox(thumb);
+                    });
+
+                    return;
+
+                }
+
+                thumb.setAttribute("tabindex", "0");
+                thumb.setAttribute("role", "button");
+                thumb.setAttribute("aria-haspopup", "dialog");
+                thumb.setAttribute("data-zoom", "");
+
+                thumb.addEventListener("click", function () { openBox(thumb); });
+
+                thumb.addEventListener("keydown", function (event) {
+                    if (event.key === "Enter" || event.key === " ") {
+                        event.preventDefault();
+                        openBox(thumb);
+                    }
+                });
+
+            });
+
+        }
+
+
         // Rustig inschuiven bij het scrollen
         if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
             const seen = new IntersectionObserver(function (entries) {
@@ -151,14 +311,71 @@
                     seen.unobserve(e.target);
                 });
             }, { rootMargin: "0px 0px -10% 0px" });
-            const targets = ".page-hero > *, .dog-card, .dog-box, .preview-container > *, .about-section, .about-signature, .wito-section, .stud-intro > *, .puppy-card, .contact-card, .contact-item, .news-card, .gallery-title, .photo-card, .video-card, .footer-brand, .footer-column, .footer-legal";
-            const side = [".dog-card", ".photo-card", ".video-card", ".contact-card"];
-            document.querySelectorAll(targets).forEach(function (el, n) {
+            const pageTransitions = typeof CSSViewTransitionRule !== "undefined";
+            document.querySelectorAll(".dog-card, .dog-box, .preview-container, .page-card, .puppy-card, .contact-card, .news-card, .photo-card, .video-card, .footer-main").forEach(function (el) {
+                // With smooth page transitions, content that is already visible must not fade in a second time.
+                if (pageTransitions && el.getBoundingClientRect().top < window.innerHeight) return;
                 el.classList.add("reveal");
-                if (side.some(function (c) { return el.matches(c); })) el.classList.add(n % 2 ? "from-right" : "from-left");
                 seen.observe(el);
             });
         }
+
+        // =========================
+        // AGE FROM BIRTH DATE
+        // =========================
+        // <span data-birthdate="YYYY-MM-DD"></span> shows the age in the
+        // visitor's language. Without a valid date the whole line is hidden.
+
+        const AGE_TEXT = {
+            en: { y: ["year", "years"], m: ["month", "months"], and: " and ", lt: "less than 1 month" },
+            nl: { y: ["jaar", "jaar"], m: ["maand", "maanden"], and: " en ", lt: "minder dan 1 maand" },
+            de: { y: ["Jahr", "Jahre"], m: ["Monat", "Monate"], and: " und ", lt: "weniger als 1 Monat" },
+            it: { y: ["anno", "anni"], m: ["mese", "mesi"], and: " e ", lt: "meno di 1 mese" }
+        };
+
+        function renderAges() {
+
+            const language = typeof currentLanguage === "string" && AGE_TEXT[currentLanguage] ? currentLanguage : "en";
+            const text = AGE_TEXT[language];
+
+            document.querySelectorAll("[data-birthdate]").forEach(function (element) {
+
+                const value = element.getAttribute("data-birthdate");
+                const born = /^\d{4}-\d{2}-\d{2}$/.test(value) ? new Date(value + "T00:00:00") : null;
+                const now = new Date();
+                const holder = element.closest("p") || element;
+
+                if (!born || isNaN(born.getTime()) || born > now) {
+                    holder.hidden = true;
+                    return;
+                }
+
+                let months = (now.getFullYear() - born.getFullYear()) * 12 + (now.getMonth() - born.getMonth());
+
+                if (now.getDate() < born.getDate()) months--;
+
+                const years = Math.floor(months / 12);
+                const rest = months % 12;
+                const parts = [];
+
+                if (years > 0) parts.push(years + " " + text.y[years === 1 ? 0 : 1]);
+                if (rest > 0) parts.push(rest + " " + text.m[rest === 1 ? 0 : 1]);
+
+                element.textContent = parts.length ? parts.join(text.and) : text.lt;
+                holder.hidden = false;
+
+            });
+
+        }
+
+        renderAges();
+
+        const ageLanguageSelect = document.getElementById("languageSelect");
+
+        if (ageLanguageSelect) {
+            ageLanguageSelect.addEventListener("change", renderAges);
+        }
+
 
         // =========================
         // FOOTER YEAR
@@ -289,6 +506,8 @@
         logo.alt = "";
         logo.className = "cookie-logo";
         const title = document.createElement("h2");
+        title.id = "cookieTitle";
+        banner.setAttribute("aria-labelledby", "cookieTitle");
         title.dataset.translate = "cookieTitle";
         title.textContent = "Welcome to Haus Esposito";
         banner.appendChild(logo);
@@ -322,6 +541,7 @@
                 if (child === banner || child === sidebar) return;
                 child.inert = block;
             });
+            if (block) acceptButton.focus();
             if (sidebar) sidebar.inert = block || (!window.matchMedia("(min-width: 1100px)").matches && !sidebar.classList.contains("active"));
         }
 
