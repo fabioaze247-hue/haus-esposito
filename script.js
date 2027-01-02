@@ -151,8 +151,11 @@
                     seen.unobserve(e.target);
                 });
             }, { rootMargin: "0px 0px -10% 0px" });
-            document.querySelectorAll(".dog-card, .dog-box, .preview-container, .page-card, .puppy-card, .contact-card, .news-card, .photo-card, .video-card, .footer-main").forEach(function (el) {
+            const targets = ".page-hero > *, .dog-card, .dog-box, .preview-container > *, .about-section, .about-signature, .wito-section, .stud-intro > *, .puppy-card, .contact-card, .contact-item, .news-card, .gallery-title, .photo-card, .video-card, .footer-brand, .footer-column, .footer-legal";
+            const side = [".dog-card", ".photo-card", ".video-card", ".contact-card"];
+            document.querySelectorAll(targets).forEach(function (el, n) {
                 el.classList.add("reveal");
+                if (side.some(function (c) { return el.matches(c); })) el.classList.add(n % 2 ? "from-right" : "from-left");
                 seen.observe(el);
             });
         }

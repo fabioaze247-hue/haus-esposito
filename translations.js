@@ -1162,6 +1162,7 @@ witoContactButton: "Contact Haus Esposito",
         var text = translations[lang].queenIntro3.replace("{age}", queen.text);
         if (lang === "it" && (queen.y === 1 || (!queen.y && queen.m === 1))) text = text.replace("A soli", "A solo");
         translations[lang].queenIntro3 = text;
+        translations[lang].queenAge = lang === "de" ? queen.text.replace("Jahren", "Jahre").replace("Monaten", "Monate") : queen.text;
         translations[lang].ageLabel = labels[lang];
         // in de gegevenslijst is "Jahre" juist, niet "Jahren"
         translations[lang].witoAge = lang === "de" ? wito.text.replace("Jahren", "Jahre").replace("Monaten", "Monate") : wito.text;
